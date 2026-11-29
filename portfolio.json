@@ -1,24 +1,11 @@
 {
  "version": 1,
  "initial_capital": 500000.0,
- "cash": 77505.64720000004,
+ "cash": 77127.21685000003,
  "created_at": "2026-10-31",
- "last_settled_date": "2026-11-26",
- "realized_pnl": 979.59,
+ "last_settled_date": "2026-11-27",
+ "realized_pnl": -3871.51,
  "positions": {
-  "002415": {
-   "code": "002415",
-   "name": "海康威视",
-   "shares": 2900,
-   "cost_price": 34.36,
-   "buy_date": "2026-11-16",
-   "buy_price": 34.36,
-   "stop_loss_price": 32.73,
-   "target_price": 44.79,
-   "highest_price": 35.8,
-   "last_close": 33.19,
-   "buy_fee": 14.946599999999998
-  },
   "600900": {
    "code": "600900",
    "name": "长江电力",
@@ -29,7 +16,7 @@
    "stop_loss_price": 28.41,
    "target_price": 38.88,
    "highest_price": 32.25,
-   "last_close": 31.8,
+   "last_close": 31.22,
    "buy_fee": 15.228599999999998
   },
   "600941": {
@@ -42,7 +29,7 @@
    "stop_loss_price": 96.39,
    "target_price": 131.9,
    "highest_price": 109.79,
-   "last_close": 109.68,
+   "last_close": 105.49,
    "buy_fee": 5.0
   },
   "601916": {
@@ -68,8 +55,21 @@
    "stop_loss_price": 6.89,
    "target_price": 9.43,
    "highest_price": 7.33,
-   "last_close": 7.3,
+   "last_close": 7.05,
    "buy_fee": 5.654999999999999
+  },
+  "601169": {
+   "code": "601169",
+   "name": "北京银行",
+   "shares": 15400,
+   "cost_price": 6.18,
+   "buy_date": "2026-11-27",
+   "buy_price": 6.18,
+   "stop_loss_price": 5.98,
+   "target_price": 8.19,
+   "highest_price": 6.31,
+   "last_close": 6.2,
+   "buy_fee": 14.275799999999998
   }
  },
  "trades": [
@@ -618,6 +618,34 @@
    "reason": "挂单成交（触及储备缩量）",
    "pnl": null,
    "pnl_pct": null
+  },
+  {
+   "date": "2026-11-27",
+   "code": "002415",
+   "name": "海康威视",
+   "side": "SELL",
+   "price": 32.73,
+   "shares": 2900,
+   "amount": 94917.0,
+   "commission": 14.237549999999999,
+   "stamp_tax": 94.917,
+   "reason": "止损",
+   "pnl": -4851.1,
+   "pnl_pct": -4.87
+  },
+  {
+   "date": "2026-11-27",
+   "code": "601169",
+   "name": "北京银行",
+   "side": "BUY",
+   "price": 6.18,
+   "shares": 15400,
+   "amount": 95172.0,
+   "commission": 14.275799999999998,
+   "stamp_tax": 0.0,
+   "reason": "挂单成交（触及储备缩量）",
+   "pnl": null,
+   "pnl_pct": null
   }
  ],
  "daily_snapshots": [
@@ -780,6 +808,14 @@
    "total_value": 510530.65,
    "daily_pnl": -353.0,
    "benchmark_close": 3476.8816
+  },
+  {
+   "date": "2026-11-27",
+   "cash": 77127.22,
+   "market_value": 427725.0,
+   "total_value": 504852.22,
+   "daily_pnl": -5678.43,
+   "benchmark_close": 3606.4868
   }
  ]
 }
