@@ -1,10 +1,10 @@
 {
  "version": 1,
  "initial_capital": 500000.0,
- "cash": 77127.21685000003,
+ "cash": 76329.92685000002,
  "created_at": "2026-10-31",
- "last_settled_date": "2026-11-27",
- "realized_pnl": -3871.51,
+ "last_settled_date": "2026-11-30",
+ "realized_pnl": -2937.8,
  "positions": {
   "600900": {
    "code": "600900",
@@ -16,21 +16,8 @@
    "stop_loss_price": 28.41,
    "target_price": 38.88,
    "highest_price": 32.25,
-   "last_close": 31.22,
+   "last_close": 31.03,
    "buy_fee": 15.228599999999998
-  },
-  "600941": {
-   "code": "600941",
-   "name": "中国移动",
-   "shares": 300,
-   "cost_price": 101.05,
-   "buy_date": "2026-11-16",
-   "buy_price": 101.05,
-   "stop_loss_price": 96.39,
-   "target_price": 131.9,
-   "highest_price": 109.79,
-   "last_close": 105.49,
-   "buy_fee": 5.0
   },
   "601916": {
    "code": "601916",
@@ -42,7 +29,7 @@
    "stop_loss_price": 2.93,
    "target_price": 4.0,
    "highest_price": 3.11,
-   "last_close": 3.1,
+   "last_close": 3.03,
    "buy_fee": 23.13405
   },
   "601077": {
@@ -55,7 +42,7 @@
    "stop_loss_price": 6.89,
    "target_price": 9.43,
    "highest_price": 7.33,
-   "last_close": 7.05,
+   "last_close": 6.99,
    "buy_fee": 5.654999999999999
   },
   "601169": {
@@ -68,8 +55,21 @@
    "stop_loss_price": 5.98,
    "target_price": 8.19,
    "highest_price": 6.31,
-   "last_close": 6.2,
+   "last_close": 6.1,
    "buy_fee": 14.275799999999998
+  },
+  "002262": {
+   "code": "002262",
+   "name": "恩华药业",
+   "shares": 1400,
+   "cost_price": 22.89,
+   "buy_date": "2026-11-30",
+   "buy_price": 22.89,
+   "stop_loss_price": 21.79,
+   "target_price": 29.82,
+   "highest_price": 23.15,
+   "last_close": 23.1,
+   "buy_fee": 5.0
   }
  },
  "trades": [
@@ -646,6 +646,34 @@
    "reason": "挂单成交（触及储备缩量）",
    "pnl": null,
    "pnl_pct": null
+  },
+  {
+   "date": "2026-11-30",
+   "code": "600941",
+   "name": "中国移动",
+   "side": "SELL",
+   "price": 104.3,
+   "shares": 300,
+   "amount": 31290.0,
+   "commission": 5.0,
+   "stamp_tax": 31.29,
+   "reason": "移动止盈",
+   "pnl": 933.71,
+   "pnl_pct": 3.08
+  },
+  {
+   "date": "2026-11-30",
+   "code": "002262",
+   "name": "恩华药业",
+   "side": "BUY",
+   "price": 22.89,
+   "shares": 1400,
+   "amount": 32046.0,
+   "commission": 5.0,
+   "stamp_tax": 0.0,
+   "reason": "挂单成交（触及储备缩量）",
+   "pnl": null,
+   "pnl_pct": null
   }
  ],
  "daily_snapshots": [
@@ -816,6 +844,14 @@
    "total_value": 504852.22,
    "daily_pnl": -5678.43,
    "benchmark_close": 3606.4868
+  },
+  {
+   "date": "2026-11-30",
+   "cash": 76329.93,
+   "market_value": 422357.0,
+   "total_value": 498686.93,
+   "daily_pnl": -6165.29,
+   "benchmark_close": 3674.4922
   }
  ]
 }
