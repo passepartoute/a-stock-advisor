@@ -76,6 +76,12 @@ stock_pool:
     - "农产品加工"
     - "饲料"
 
+    # [已回滚 2026-12-01] 曾按原意补全 47 个 tushare 行业名(池子 1423->4122 只)，
+    # 同窗口 6 个月回测显著变差(-1.10% -> -9.06%, 回撤 6.9% -> 14.6%)：
+    # 宽池下价值打分在周期行业里挑"便宜货"= 熊市价值陷阱。
+    # 结论：打分函数没有价值陷阱过滤能力之前，维持窄池。
+    # 覆盖审计工具保留: audit_sector_whitelist.py
+
   # 回避的行业（黑名单）
   excluded_sectors:
     - "教育"
@@ -431,37 +437,23 @@ signal_weights:
   #       基本面 +0.9%(5d)/+2.2%(10d) 为唯一稳定正向因子，提至45%；
   #       筹码在入选股小样本IC为正但全候选池价差为负，保持20%不再加。
   #       6个月回测验证(2026-04~10): 累积 -14.8% vs 基准 -23.7%, 回撤 14.8% vs 23.7%。
+  # v2.7: 2026-12-01 IC 校准(80天/17466条信号, calibration_2026-12-01.md)：
+  #       基本面 IC5 +0.071 / IC10 +0.163 为唯一双周期正向因子 -> 45% 提至 49%；
+  #       技术面双周期为负(-0.076/-0.034) -> 降至 18%；资金面 IC10 -0.178 全场
+  #       最差 -> 维持下限 5%；动量/筹码 10 日转正但 5 日为负，各让 1 个点。
   base:
-    fundamental: 0.45
-    technical: 0.20
-    momentum: 0.10
+    fundamental: 0.49
+    technical: 0.18
+    momentum: 0.09
     capital_flow: 0.05
-    chip_concentration: 0.20
+    chip_concentration: 0.19
 
-  # 动态权重：根据市场状态和个股趋势自动调整
-  dynamic:
-    enabled: true
-    # 强势市场（大盘在年线之上）
-    bull_trend:
-      fundamental: 0.15
-      technical: 0.25
-      momentum: 0.10
-      capital_flow: 0.35
-      chip_concentration: 0.15
-    # 弱势市场（大盘在年线之下）：资金面防御权重最高，动量几乎不参与
-    bear_trend:
-      fundamental: 0.25
-      technical: 0.15
-      momentum: 0.05
-      capital_flow: 0.40
-      chip_concentration: 0.15
-    # 震荡/不明
-    neutral:
-      fundamental: 0.20
-      technical: 0.20
-      momentum: 0.10
-      capital_flow: 0.35
-      chip_concentration: 0.15
+  # [已废弃 2026-12-01] 原 dynamic 动态权重表从未生效：
+  # MarketRegimeDetector 读取顶层键 dynamic_weights，与本段键名
+  # (signal_weights.dynamic)对不上，get_weights() 始终回落 base。
+  # 且表内数值为 v2.4 遗物(资金面 35~40%，无筹码因子)，与 2026-12-01
+  # IC 校准结论(资金面 IC10 -0.178 全场最差)相悖，接通反而有害，故删除。
+  # 如需按市场状态调权重，需先修 market_regime.py 键名并按分状态 IC 重调表。
 
 # ============================================================
 # 一票否决规则（新增）
