@@ -14,6 +14,7 @@ class DailyReport:
                           veto_list: list = None, div_notes: list = None,
                           pre_market_orders: list = None,
                           sentiment_skipped: list = None,
+                          momentum_skipped: list = None,
                           ai_signals: dict = None) -> str:
         """生成 Markdown 报告"""
         date_str = date_str or datetime.now().strftime("%Y-%m-%d")
@@ -22,6 +23,7 @@ class DailyReport:
         div_notes = div_notes or []
         pre_market_orders = pre_market_orders or []
         sentiment_skipped = sentiment_skipped or []
+        momentum_skipped = momentum_skipped or []
         ai_signals = ai_signals or {}
 
         lines = [
@@ -180,6 +182,27 @@ class DailyReport:
                 )
             if len(sentiment_skipped) > 30:
                 lines.append(f"| ... | 等共 {len(sentiment_skipped)} 只 | - | - |")
+            lines.append("")
+
+        # 动量门槛过滤清单
+        if momentum_skipped:
+            lines.extend([
+                "",
+                "## ! 动量门槛过滤清单",
+                "",
+                "> 以下股票动量因子 <= 0（或数据缺失），按规则不生成挂单"
+                "（require_positive_momentum）：",
+                "",
+                "| 代码 | 名称 | 动量因子 |",
+                "|------|------|----------|"
+            ])
+            for s in momentum_skipped[:30]:
+                lines.append(
+                    f"| {s.get('code', '')} | {s.get('name', '')} | "
+                    f"{s.get('momentum', '')} |"
+                )
+            if len(momentum_skipped) > 30:
+                lines.append(f"| ... | 等共 {len(momentum_skipped)} 只 | - |")
             lines.append("")
 
         # 一票否决清单
@@ -370,6 +393,7 @@ class DailyReport:
                       avoid_list: list = None, veto_list: list = None,
                       pre_market_orders: list = None,
                       sentiment_skipped: list = None,
+                      momentum_skipped: list = None,
                       ai_signals: dict = None):
         """终端彩色输出"""
         from rich.console import Console
@@ -381,6 +405,7 @@ class DailyReport:
         veto_list = veto_list or []
         pre_market_orders = pre_market_orders or []
         sentiment_skipped = sentiment_skipped or []
+        momentum_skipped = momentum_skipped or []
         ai_signals = ai_signals or {}
 
         console.print(f"\n[bold cyan]{'='*60}[/bold cyan]")
@@ -496,6 +521,25 @@ class DailyReport:
             if len(sentiment_skipped) > 10:
                 sent_table.add_row("...", f"等共 {len(sentiment_skipped)} 只", "", "")
             console.print(sent_table)
+            console.print("")
+
+        # 动量门槛过滤清单
+        if momentum_skipped:
+            console.print(f"[bold yellow]! 动量门槛过滤 ({len(momentum_skipped)} 只)[/bold yellow]")
+            console.print("[dim]动量因子 <= 0，按规则不生成挂单[/dim]\n")
+            mom_table = Table(box=box.SIMPLE)
+            mom_table.add_column("代码", justify="center")
+            mom_table.add_column("名称")
+            mom_table.add_column("动量因子")
+            for s in momentum_skipped[:10]:
+                mom_table.add_row(
+                    s.get("code", ""),
+                    s.get("name", ""),
+                    str(s.get("momentum", ""))
+                )
+            if len(momentum_skipped) > 10:
+                mom_table.add_row("...", f"等共 {len(momentum_skipped)} 只", "")
+            console.print(mom_table)
             console.print("")
 
         # 一票否决清单

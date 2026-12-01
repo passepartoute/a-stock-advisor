@@ -20,6 +20,10 @@ class PreMarketPlanner:
         self.gap_down_safe_pct = self.pmo_cfg.get("gap_down_safe_pct", 2.0)
         self.ma20_premium_max_pct = self.pmo_cfg.get("ma20_premium_max_pct", 5.0)
         self.ma20_premium_near_pct = self.pmo_cfg.get("ma20_premium_near_pct", 2.0)
+        # 动量门槛：动量因子 <= 0（或缺数据）的股票不生成挂单
+        # （2026-11-18 新增，背景：晶晨股份动量 -0.13 仍被买入次日止损 -4.4%）
+        self.require_positive_momentum = self.pmo_cfg.get(
+            "require_positive_momentum", False)
         # 从风控配置拿移动止盈回撤比例
         risk_cfg = self.config.get("risk_management", {})
         self.trailing_stop_pct = risk_cfg.get("trailing_stop_pct", 5.0)
@@ -41,6 +45,7 @@ class PreMarketPlanner:
         orders = []
         seen = set()
         self.skipped_sentiment = []
+        self.skipped_momentum = []
 
         for r in results:
             advice = r.get("advice", "")
@@ -57,6 +62,21 @@ class PreMarketPlanner:
                             "reason": sent.get("action_reason", "")
                         })
                 continue
+            # 动量门槛：只有趋势向上的票才值得开盘挂单（抄底型负动量票
+            # 历史上是止损重灾区）；因子缺失视为不满足，宁可错过不可盲买。
+            # 动量分在生产结构 result["details"]["momentum"]["score"]，
+            # 兼容扁平 result["factors"]["momentum"]。
+            if self.require_positive_momentum:
+                momentum = ((r.get("details") or {}).get("momentum") or {}).get("score")
+                if momentum is None:
+                    momentum = (r.get("factors") or {}).get("momentum")
+                if momentum is None or momentum <= 0:
+                    self.skipped_momentum.append({
+                        "code": code,
+                        "name": r.get("name", ""),
+                        "momentum": momentum,
+                    })
+                    continue
             # 行业分散后可能出现重复（理论上不会，但加一层去重）
             if code in seen:
                 continue

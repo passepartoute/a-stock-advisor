@@ -705,11 +705,18 @@ def main(use_mock: bool = False):
     # 6.5 开盘前挂单规划
     pre_market_orders = []
     sentiment_skipped = []
+    momentum_skipped = []
     if config.get("pre_market_order", {}).get("enabled", True):
         pre_market_orders = pre_market_planner.generate_all(results_for_report, sentiment_map=sentiment_map)
         sentiment_skipped = getattr(pre_market_planner, 'skipped_sentiment', [])
+        momentum_skipped = getattr(pre_market_planner, 'skipped_momentum', [])
         summary = pre_market_planner.summarize(pre_market_orders)
         print(f"     [开盘挂单] {summary}")
+        if momentum_skipped:
+            print(f"     [动量门槛] {len(momentum_skipped)} 只动量<=0 未生成挂单: "
+                  + ", ".join(f"{s['code']} {s['name']}({s['momentum']})"
+                              for s in momentum_skipped[:5])
+                  + (" ..." if len(momentum_skipped) > 5 else ""))
 
         # 6.6 挂单持久化：存为 orders_<date>.json（供虚拟盘次日结算，失败不影响主流程）
         if pre_market_orders:
@@ -723,6 +730,7 @@ def main(use_mock: bool = False):
     reporter.print_console(results_for_report, market_env,
                            avoid_list=avoid_list, veto_list=veto_list,
                            pre_market_orders=pre_market_orders,
+                           momentum_skipped=momentum_skipped,
                            ai_signals=ai_signals)
     filepath, content = reporter.generate_markdown(
         results_for_report, market_env,
@@ -730,6 +738,7 @@ def main(use_mock: bool = False):
         div_notes=div_notes,
         pre_market_orders=pre_market_orders,
         sentiment_skipped=sentiment_skipped,
+        momentum_skipped=momentum_skipped,
         ai_signals=ai_signals
     )
     print(f"\n报告已保存: {filepath}")
