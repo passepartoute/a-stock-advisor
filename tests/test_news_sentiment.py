@@ -141,9 +141,13 @@ class TestNewsSentimentAnalyzer(unittest.TestCase):
 
     def test_akshare_raw_columns_standardized(self):
         """NewsSentimentAnalyzer 应兼容 akshare 原始列名（新闻标题/新闻摘要/新闻链接）"""
+        # 发布时间用动态"现在"：分析器有 max_news_age_hours=48 的时效过滤，
+        # 硬编码日期会随时间过期导致新闻被过滤（本测试 2026-07 起因此假红）
+        from datetime import datetime
+        now_str = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
         news_df = pd.DataFrame({
             "新闻标题": ["某公司收到监管处罚决定"],
-            "发布时间": ["2026-07-01 10:00:00"],
+            "发布时间": [now_str],
             "新闻摘要": [""],
             "新闻链接": ["http://example.com"],
         })
