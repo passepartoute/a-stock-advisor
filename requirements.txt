@@ -3,7 +3,7 @@
 # 用法: pip install -r requirements.txt
 # ============================================================
 
-akshare>=1.15.0
+akshare==1.20.76  # 锁定版本：akshare 常在小版本直接改名接口(如1.20.41 global快讯改名导致AI简报消失)，不锁版本CI会静默升级炸接口
 tushare>=1.4.0
 pandas>=2.0.0
 numpy>=1.24.0

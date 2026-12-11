@@ -1470,29 +1470,41 @@ class DataFetcher:
         return self._normalize_briefing_df(df, source="cls", content_col="快讯信息",
                                            time_col="时间", max_items=max_items)
 
+    @staticmethod
+    def _call_akshare_renamed(new_name: str, old_name: str):
+        """akshare 接口改名兼容：优先新名，回退旧名，都没有则抛 AttributeError。
+        背景：akshare 1.20.41 将 stock_info_global_* 更名为 stock_news_global_*，
+        CI 装新版后旧名直接报错，导致四个简报源全灭、AI 宏观解读消失(2026-12)。"""
+        fn = getattr(ak, new_name, None) or getattr(ak, old_name, None)
+        if fn is None:
+            raise AttributeError(
+                f"akshare 无可用接口: {new_name} / {old_name} "
+                f"(当前版本 {getattr(ak, '__version__', 'unknown')})")
+        return fn()
+
     def _fetch_em_global(self, max_items: int = 200) -> list:
         """东方财富全球快讯"""
-        df = ak.stock_info_global_em()
+        df = self._call_akshare_renamed("stock_news_global_em", "stock_info_global_em")
         return self._normalize_briefing_df(df, source="em", content_col="摘要",
                                            title_col="标题", time_col="发布时间",
                                            max_items=max_items)
 
     def _fetch_sina_global(self, max_items: int = 200) -> list:
         """新浪财经全球快讯"""
-        df = ak.stock_info_global_sina()
+        df = self._call_akshare_renamed("stock_news_global_sina", "stock_info_global_sina")
         return self._normalize_briefing_df(df, source="sina", content_col="内容",
                                            time_col="时间", max_items=max_items)
 
     def _fetch_ths_live(self, max_items: int = 200) -> list:
         """同花顺财经直播"""
-        df = ak.stock_info_global_ths()
+        df = self._call_akshare_renamed("stock_news_global_ths", "stock_info_global_ths")
         return self._normalize_briefing_df(df, source="ths", content_col="内容",
                                            title_col="标题", time_col="发布时间",
                                            max_items=max_items)
 
     def _fetch_futu_global(self, max_items: int = 200) -> list:
         """富途牛牛全球快讯"""
-        df = ak.stock_info_global_futu()
+        df = self._call_akshare_renamed("stock_news_global_futu", "stock_info_global_futu")
         return self._normalize_briefing_df(df, source="futu", content_col="内容",
                                            title_col="标题", time_col="发布时间",
                                            max_items=max_items)

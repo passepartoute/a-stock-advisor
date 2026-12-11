@@ -93,5 +93,57 @@ class TestSourcePriorityAndToggle(unittest.TestCase):
         self.assertIn("tushare", calls)
 
 
+class TestBriefingAkshareRename(unittest.TestCase):
+    """akshare 1.20.41 将 stock_info_global_* 更名为 stock_news_global_*，
+    四个全球快讯源需兼容新旧命名（2026-12-11 AI 宏观解读消失根因）"""
+
+    def _em_df(self):
+        return pd.DataFrame({
+            "标题": ["半导体景气度上行"],
+            "摘要": ["中芯国际三季报超预期"],
+            "发布时间": ["2026-12-11 08:00:00"],
+            "链接": ["http://example.com"],
+        })
+
+    def test_new_names_used(self):
+        from types import SimpleNamespace
+        fake_ak = SimpleNamespace(
+            stock_news_global_em=lambda: self._em_df(),
+            stock_news_global_sina=lambda: pd.DataFrame(
+                {"时间": ["08:00"], "内容": ["美股收涨"]}),
+            stock_news_global_ths=lambda: pd.DataFrame(
+                {"标题": ["政策利好"], "内容": ["两部门发文"],
+                 "发布时间": ["08:00"], "链接": [""]}),
+            stock_news_global_futu=lambda: pd.DataFrame(
+                {"标题": ["港股动态"], "内容": ["恒指高开"],
+                 "发布时间": ["08:00"], "链接": [""]}),
+        )
+        f = DataFetcher(data_source="tushare")
+        with mock.patch("utils.data_fetcher.ak", fake_ak):
+            self.assertEqual(f._fetch_em_global()[0]["内容"], "中芯国际三季报超预期")
+            self.assertEqual(f._fetch_sina_global()[0]["内容"], "美股收涨")
+            self.assertEqual(f._fetch_ths_live()[0]["内容"], "两部门发文")
+            self.assertEqual(f._fetch_futu_global()[0]["内容"], "恒指高开")
+
+    def test_legacy_names_fallback(self):
+        from types import SimpleNamespace
+        fake_ak = SimpleNamespace(stock_info_global_em=lambda: self._em_df())
+        f = DataFetcher(data_source="tushare")
+        with mock.patch("utils.data_fetcher.ak", fake_ak):
+            recs = f._fetch_em_global()
+            self.assertEqual(len(recs), 1)
+            self.assertEqual(recs[0]["标题"], "半导体景气度上行")
+
+    def test_missing_both_names_raises_for_wrapper_to_log(self):
+        # 底层方法抛 AttributeError，由上层 _fetch_briefing_source 捕获并降级为空
+        from types import SimpleNamespace
+        f = DataFetcher(data_source="tushare")
+        with mock.patch("utils.data_fetcher.ak", SimpleNamespace()):
+            with self.assertRaises(AttributeError):
+                f._fetch_em_global()
+            with self.assertRaises(AttributeError):
+                f._fetch_sina_global()
+
+
 if __name__ == "__main__":
     unittest.main()
