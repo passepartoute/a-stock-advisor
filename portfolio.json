@@ -1,10 +1,10 @@
 {
  "version": 1,
  "initial_capital": 500000.0,
- "cash": 73184.39080000004,
+ "cash": 74453.42330000002,
  "created_at": "2026-10-31",
- "last_settled_date": "2026-12-25",
- "realized_pnl": -8262.24,
+ "last_settled_date": "2026-12-28",
+ "realized_pnl": -10076.67,
  "positions": {
   "601169": {
    "code": "601169",
@@ -16,7 +16,7 @@
    "stop_loss_price": 5.98,
    "target_price": 8.19,
    "highest_price": 6.31,
-   "last_close": 6.14,
+   "last_close": 6.28,
    "buy_fee": 14.275799999999998
   },
   "601009": {
@@ -29,21 +29,8 @@
    "stop_loss_price": 12.4,
    "target_price": 16.96,
    "highest_price": 13.56,
-   "last_close": 13.06,
+   "last_close": 13.13,
    "buy_fee": 22.315499999999997
-  },
-  "600267": {
-   "code": "600267",
-   "name": "海正药业",
-   "shares": 2900,
-   "cost_price": 12.59,
-   "buy_date": "2026-12-17",
-   "buy_price": 12.59,
-   "stop_loss_price": 11.98,
-   "target_price": 14.68,
-   "highest_price": 12.92,
-   "last_close": 12.38,
-   "buy_fee": 5.476649999999999
   },
   "600809": {
    "code": "600809",
@@ -54,8 +41,8 @@
    "buy_price": 146.18,
    "stop_loss_price": 141.55,
    "target_price": 193.7,
-   "highest_price": 153.9,
-   "last_close": 152.88,
+   "highest_price": 155.48,
+   "last_close": 153.1,
    "buy_fee": 5.0
   },
   "601665": {
@@ -68,8 +55,21 @@
    "stop_loss_price": 6.59,
    "target_price": 9.02,
    "highest_price": 7.15,
-   "last_close": 7.02,
+   "last_close": 7.0,
    "buy_fee": 16.320149999999998
+  },
+  "601528": {
+   "code": "601528",
+   "name": "瑞丰银行",
+   "shares": 6100,
+   "cost_price": 5.48,
+   "buy_date": "2026-12-28",
+   "buy_price": 5.48,
+   "stop_loss_price": 5.22,
+   "target_price": 7.15,
+   "highest_price": 5.55,
+   "last_close": 5.47,
+   "buy_fee": 5.0142
   }
  },
  "trades": [
@@ -842,6 +842,34 @@
    "reason": "挂单成交（触及储备缩量）",
    "pnl": null,
    "pnl_pct": null
+  },
+  {
+   "date": "2026-12-28",
+   "code": "600267",
+   "name": "海正药业",
+   "side": "SELL",
+   "price": 11.98,
+   "shares": 2900,
+   "amount": 34742.0,
+   "commission": 5.2113,
+   "stamp_tax": 34.742,
+   "reason": "止损",
+   "pnl": -1814.43,
+   "pnl_pct": -4.97
+  },
+  {
+   "date": "2026-12-28",
+   "code": "601528",
+   "name": "瑞丰银行",
+   "side": "BUY",
+   "price": 5.48,
+   "shares": 6100,
+   "amount": 33428.0,
+   "commission": 5.0142,
+   "stamp_tax": 0.0,
+   "reason": "挂单成交（触及储备缩量）",
+   "pnl": null,
+   "pnl_pct": null
   }
  ],
  "daily_snapshots": [
@@ -1172,6 +1200,14 @@
    "total_value": 493316.39,
    "daily_pnl": 968.0,
    "benchmark_close": 3557.7365
+  },
+  {
+   "date": "2026-12-28",
+   "cash": 74453.42,
+   "market_value": 420281.0,
+   "total_value": 494734.42,
+   "daily_pnl": 1418.03,
+   "benchmark_close": 3553.6697
   }
  ]
 }
