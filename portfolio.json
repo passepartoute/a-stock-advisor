@@ -3,7 +3,7 @@
  "initial_capital": 500000.0,
  "cash": 74453.42330000002,
  "created_at": "2026-10-31",
- "last_settled_date": "2026-12-28",
+ "last_settled_date": "2026-12-29",
  "realized_pnl": -10076.67,
  "positions": {
   "601169": {
@@ -16,7 +16,7 @@
    "stop_loss_price": 5.98,
    "target_price": 8.19,
    "highest_price": 6.31,
-   "last_close": 6.28,
+   "last_close": 6.26,
    "buy_fee": 14.275799999999998
   },
   "601009": {
@@ -29,7 +29,7 @@
    "stop_loss_price": 12.4,
    "target_price": 16.96,
    "highest_price": 13.56,
-   "last_close": 13.13,
+   "last_close": 13.19,
    "buy_fee": 22.315499999999997
   },
   "600809": {
@@ -41,8 +41,8 @@
    "buy_price": 146.18,
    "stop_loss_price": 141.55,
    "target_price": 193.7,
-   "highest_price": 155.48,
-   "last_close": 153.1,
+   "highest_price": 156.16,
+   "last_close": 155.0,
    "buy_fee": 5.0
   },
   "601665": {
@@ -55,7 +55,7 @@
    "stop_loss_price": 6.59,
    "target_price": 9.02,
    "highest_price": 7.15,
-   "last_close": 7.0,
+   "last_close": 7.08,
    "buy_fee": 16.320149999999998
   },
   "601528": {
@@ -68,7 +68,7 @@
    "stop_loss_price": 5.22,
    "target_price": 7.15,
    "highest_price": 5.55,
-   "last_close": 5.47,
+   "last_close": 5.53,
    "buy_fee": 5.0142
   }
  },
@@ -1208,6 +1208,14 @@
    "total_value": 494734.42,
    "daily_pnl": 1418.03,
    "benchmark_close": 3553.6697
+  },
+  {
+   "date": "2026-12-29",
+   "cash": 74453.42,
+   "market_value": 422659.0,
+   "total_value": 497112.42,
+   "daily_pnl": 2378.0,
+   "benchmark_close": 3562.5017
   }
  ]
 }
